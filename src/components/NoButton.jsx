@@ -878,6 +878,11 @@ export default function NoButton({ stage, stageIndex, onNoClick, onYes, spawnGho
   }, [needsProximity, handleEvasion, hidden, stage.evasion]);
 
   const handleClick = (e) => {
+    // Mobile/Touch protection: Must evade at least 5 times before clicking is allowed
+    if (hoverCountRef.current <= 5) {
+      return;
+    }
+
     if (textSwappedRef.current && btnRef.current?.textContent?.includes('Ja')) {
       onYes();
       return;
@@ -949,15 +954,8 @@ export default function NoButton({ stage, stageIndex, onNoClick, onYes, spawnGho
           style={baseBtnStyle}
           onMouseEnter={handleEvasion}
           onTouchStart={(e) => {
-            // On mobile, if evasion triggers, we might want to prevent the click if it moved away!
-            // For 'teleport' or 'hard' modes, strictly prevent click logic by evading first.
+            // On mobile, trigger evasion immediately on touch
             handleEvasion(e.touches[0]);
-
-            if (['teleport', 'hard-then-easy', 'dodge', 'zigzag'].includes(stage.evasion)) {
-              if (stage.evasion !== 'hard-then-easy' || difficulty === 'hard') {
-                // It moved away!
-              }
-            }
           }}
           onClick={handleClick}
         >
@@ -967,3 +965,4 @@ export default function NoButton({ stage, stageIndex, onNoClick, onYes, spawnGho
     </>
   );
 }
+
