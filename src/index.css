@@ -1,0 +1,85 @@
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;600;700;900&display=swap');
+@import "tailwindcss";
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  overflow: hidden;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #1a0011 0%, #2d0a1e 30%, #1a0025 60%, #0d0015 100%);
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(100vh) rotate(0deg) scale(0.5); opacity: 0; }
+  10% { opacity: 0.6; }
+  90% { opacity: 0.4; }
+  100% { transform: translateY(-10vh) rotate(720deg) scale(1.2); opacity: 0; }
+}
+
+@keyframes sparkleAnim {
+  0%, 100% { opacity: 0; transform: scale(0); }
+  50% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes borderGlow {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+@keyframes bearBounce {
+  0%, 100% { transform: translateY(0) rotate(-3deg); }
+  25% { transform: translateY(-15px) rotate(3deg); }
+  50% { transform: translateY(0) rotate(-3deg); }
+  75% { transform: translateY(-8px) rotate(2deg); }
+}
+
+@keyframes yesGlow {
+  0%, 100% { box-shadow: 0 4px 25px rgba(255, 51, 102, 0.4); }
+  50% { box-shadow: 0 4px 50px rgba(255, 51, 102, 0.8), 0 0 80px rgba(255, 51, 102, 0.3); }
+}
+
+@keyframes heartPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+}
+
+@keyframes noSpin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes noDizzy {
+  0% { transform: rotate(-15deg) scale(1); }
+  25% { transform: rotate(15deg) scale(0.9); }
+  50% { transform: rotate(-10deg) scale(1.05); }
+  75% { transform: rotate(10deg) scale(0.95); }
+  100% { transform: rotate(-15deg) scale(1); }
+}
+
+@keyframes ghostFloat {
+  0% { opacity: 0.9; transform: translateY(0) scale(1); }
+  100% { opacity: 0; transform: translateY(-80px) scale(1.5); }
+}
+
+@keyframes rainFall {
+  0% { transform: translateY(-20px); opacity: 0.3; }
+  100% { transform: translateY(110vh); opacity: 0; }
+}
+
+@keyframes tearDrop {
+  0% { opacity: 0; transform: translateY(0) scale(0.5); }
+  20% { opacity: 0.8; }
+  100% { opacity: 0; transform: translateY(60px) scale(1); }
+}
+
+@keyframes jellyTremble {
+  0%, 100% { transform: translate(0, 0) skew(0deg); }
+  20% { transform: translate(-2px, 1px) skew(-2deg); }
+  40% { transform: translate(2px, -1px) skew(2deg); }
+  60% { transform: translate(-1px, 2px) skew(-1deg); }
+  80% { transform: translate(1px, -2px) skew(1deg); }
+}
